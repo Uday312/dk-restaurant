@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dk-restaurant
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: dk-restaurant
+  template:
+    metadata:
+      labels:
+        app: dk-restaurant
+    spec:
+      containers:
+      - name: dk-restaurant
+        image: dk-restaurant:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 3000
